@@ -11,8 +11,11 @@ app.use(cors({
 }));
 
 // prisma読み込み
+require("dotenv/config");
 const { PrismaClient } = require('@prisma/client');
-const prisma = new PrismaClient();
+const { PrismaPg } = require('@prisma/adapter-pg');
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
+const prisma = new PrismaClient({ adapter });
 
 // 全ジャンルの取得
 app.get('/genres', async(req, res) => {
